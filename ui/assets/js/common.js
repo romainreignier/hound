@@ -49,6 +49,16 @@ export function UrlParts(repo, path, line, rev) {
         url = hostname + port + '/' + project + '/' + repoName;
     }
 
+    var httpParts = /(https?):\/\/(?:(.*)?:(.*)?@)?(.*?)(:[0-9]+)?(?:\/)(.*)(?:\/)(.*)/.exec(url);
+    if (httpParts) {
+        let scheme = httpParts[1]
+        hostname = '//' + httpParts[4]
+        port = httpParts[5] || ''
+        project = httpParts[6]
+        repoName = httpParts[7]
+        url = scheme + ':' + hostname + port + '/' + project + '/' + repoName;
+    }
+
     return {
         url : url,
         hostname: hostname,

@@ -105,6 +105,21 @@ describe("UrlParts", () => {
         }));
     });
 
+    test("Generate parts for http + auth token repo with default values", () => {
+        const repo = {
+            url: "https://x-access-token:xxxxx@github.com/YourOrganization/RepoOne.git",
+        };
+        const path = "test.txt"
+        const line = null
+        const rev = "main"
+        expect(UrlParts(repo, path, line, rev)).toEqual(expect.objectContaining({
+            url: "https://github.com/YourOrganization/RepoOne",
+            rev: rev,
+            path: path,
+            anchor: "",
+        }));
+    });
+
     test("Generate parts for ssh bitbucket mercurial style repo", () => {
         const repo = {
             url: "ssh://hg@bitbucket.org/YourOrganization/RepoOne",
